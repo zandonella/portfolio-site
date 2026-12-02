@@ -1,120 +1,150 @@
 ---
+import FeaturedProjectCard from "./FeaturedProjectCard.astro";
 import ProjectCard from "./ProjectCard.astro";
-import CatCallImage from "../assets/catcall.zando.dev.jpg";
-import ZandoDevImage from "../assets/zando.dev.png";
-import DiceSlayerImage from "../assets/arduino.jpg";
 import IssueNavigatorIcon from "../assets/IssueNavigatorIcon.png";
 import labelsImage from "../assets/labels.png";
 import YTSearchImage from "../assets/yt-search.png";
-import RotationsImage from "../assets/rotations-lol.png";
+import CatCallImage from "../assets/catcall.zando.dev.jpg";
+import DiceSlayerImage from "../assets/arduino.jpg";
+import ZandoDevImage from "../assets/zando.dev.png";
+import { ROTATIONS_OG_IMAGE } from "../lib/rotations";
 
-const projects = [
+// Tier 1: large cards, each with its own page.
+const featured = [
     {
         title: "Rotations.lol",
-        description:
-            "Full-stack web application that tracks League of Legends shop rotations and sends daily notifications when wishlisted items become available. Ingests data from the League Client, stores a normalized Postgres catalog in Supabase, and delivers transactional emails via AWS SES.",
+        page: "/projects/rotations",
+        role: "Solo",
+        dates: "January 2026 – Present",
+        summary:
+            "Production platform that tracks League of Legends cosmetic sales and emails players when wishlisted items go on sale. 2,500+ users, 190,000+ pageviews from 151 countries, 99.9% uptime.",
         skills: [
             "TypeScript",
             "React",
-            "Supabase",
+            "Node.js",
             "PostgreSQL",
+            "Supabase",
             "AWS SES",
             "Docker",
             "Tailwind CSS",
-            "Node.js",
         ],
-        imageURL: RotationsImage,
-        live: "https://rotations.lol",
-        repo: "https://github.com/zandonella/rotations-lol",
+        image: ROTATIONS_OG_IMAGE,
+        imageAlt: "Rotations.lol preview card showing today's League of Legends shop",
+        links: [
+            { label: "Live site", href: "https://rotations.lol" },
+            { label: "API docs", href: "https://api.rotations.lol/docs" },
+            { label: "Source", href: "https://github.com/zandonella/rotations-lol" },
+        ],
     },
     {
-        title: "YouTube Transcript Search",
-        description:
-            "Full-stack search system that indexes YouTube video transcripts to enable timestamp-level search across entire playlists. Uses yt-dlp for ingestion, Elasticsearch (BM25) for ranking, and a React frontend to surface precise moments within videos instead of entire results.",
+        title: "RFID Asset Tracking System",
+        page: "/projects/rfid-asset-tracking",
+        role: "Team lead",
+        dates: "September 2025 – June 2026",
+        summary:
+            "Senior capstone engagement for Western University of Health Sciences' SMaRT Lab. Replaced a trust-based equipment checkout with an RFID/NFC system that lets 400+ students and staff check medical training equipment in and out by tapping their ID cards. Deployed for the lab.",
         skills: [
-            "Python",
-            "Elasticsearch",
-            "React",
-            "Flask",
-            "APIs",
-            "Information Retrieval",
-        ],
-        imageURL: YTSearchImage,
-        repo: "https://github.com/zandonella/yt-transcript-search",
-    },
-    {
-        title: "Issue Navigator",
-        description:
-            "Chrome extension that streamlines GitHub issue and pull request browsing with customizable keyboard shortcuts and advanced filtering, featuring GitHub API integration, optional OAuth authentication, and local storage for fast, secure navigation.",
-        skills: [
-            "JavaScript",
-            "HTML",
-            "CSS",
-            "GitHub API",
-            "Chrome Extensions",
-            "OAuth 2.0",
-        ],
-        imageURL: IssueNavigatorIcon,
-        live: "https://chromewebstore.google.com/detail/issue-navigator/pddmcdakmeciplbfgjngpemhjpjlcmbg",
-        repo: "https://github.com/zandonella/IssueNavigator",
-    },
-    {
-        title: "CatCall",
-        description:
-            "Microservice-based, Tinder-style cat adoption platform featuring card-based liking, location-based recommendations, and Dockerized deployment with Node.js, React, and MongoDB. Deployed live with Docker and Docker Compose.",
-        skills: [
+            "TypeScript",
             "React",
             "Node.js",
             "Express",
-            "APIs",
-            "MongoDB",
-            "Tailwind CSS",
-            "Docker",
+            "Socket.IO",
+            "SQLite",
+            "Docker Compose",
         ],
-        imageURL: CatCallImage,
-        repo: "https://github.com/zandonella/CatCall",
+        links: [
+            {
+                label: "Project site",
+                href: "https://osu-capstone-46x-group-24.github.io/OSU_Capstone_Asset_Checking_System/",
+            },
+            {
+                label: "Source",
+                href: "https://github.com/osu-capstone-46x-group-24/OSU_Capstone_Asset_Checking_System",
+            },
+        ],
+    },
+];
+
+// Tier 2: smaller grid with everything else.
+const more = [
+    {
+        title: "Issue Navigator",
+        role: "Solo, personal",
+        description:
+            "Chrome extension published on the Chrome Web Store. Adds keyboard navigation through GitHub issues and pull requests, filtering, local caching, and optional OAuth 2.0 sign-in for higher API rate limits.",
+        skills: ["JavaScript", "Chrome Extensions API", "GitHub REST API", "OAuth 2.0"],
+        imageURL: IssueNavigatorIcon,
+        imageAlt: "Issue Navigator extension icon",
+        live: {
+            label: "Chrome Web Store",
+            href: "https://chromewebstore.google.com/detail/issue-navigator/pddmcdakmeciplbfgjngpemhjpjlcmbg",
+        },
+        repo: "https://github.com/zandonella/IssueNavigator",
     },
     {
-        title: "Portfolio Website",
+        title: "YouTube Transcript Search",
+        role: "Solo, CS 499 Information Retrieval",
         description:
-            "Personal portfolio site built with Astro and React to showcase my work, resume, and skills, featuring a responsive design styled with Tailwind CSS.",
-        skills: ["HTML", "React", "Astro", "Tailwind CSS"],
-        imageURL: ZandoDevImage,
-        live: "https://zando.dev",
-        repo: "https://github.com/zandonella/portfolio-site",
+            "Timestamp-level search across YouTube playlists. Pulls transcripts with yt-dlp, ranks them with Elasticsearch (BM25), and serves results through a Flask API and React frontend.",
+        skills: ["Python", "yt-dlp", "Elasticsearch", "Flask", "React"],
+        imageURL: YTSearchImage,
+        imageAlt: "YouTube Transcript Search results page with timestamped matches",
+        repo: "https://github.com/zandonella/yt-transcript-search",
+    },
+    {
+        title: "CAT Label Maker",
+        role: "Solo, OSU Beaver Store",
+        description:
+            "Python tool that turned catalog records and product images into printable inventory labels. Cut back-stock retrieval time by 55%.",
+        skills: ["Python"],
+        imageURL: labelsImage,
+        imageAlt: "Sample printed inventory labels with product images",
+    },
+    {
+        title: "CatCall",
+        role: "Class project",
+        description:
+            "Microservice cat-adoption app with card-based liking and location-based recommendations, deployed with Docker Compose.",
+        skills: ["React", "Node.js", "Express", "MongoDB", "Docker Compose"],
+        imageURL: CatCallImage,
+        imageAlt: "CatCall app showing a cat profile card",
+        repo: "https://github.com/zandonella/CatCall",
     },
     {
         title: "Dice Slayer",
         description:
-            "Turn-based dungeon crawler built for the Adafruit Circuit Playground using C++, featuring dice-based combat, upgrade mechanics, and real-time visual feedback via NeoPixels.",
+            "Roguelike for the Adafruit Circuit Playground with dice-based combat, upgrades, and NeoPixel feedback.",
         skills: ["Arduino", "C++"],
         imageURL: DiceSlayerImage,
+        imageAlt: "Adafruit Circuit Playground board running Dice Slayer",
         repo: "https://github.com/zandonella/Dice-Slayer",
     },
     {
-        title: "CAT Label Maker",
-        description:
-            "Python-based command-line tool that generates printable PDF labels with images from product catalog numbers, designed for small-scale inventory systems requiring efficient label generation.",
-        skills: ["Python"],
-        imageURL: labelsImage,
+        title: "Portfolio Website",
+        role: "Solo, personal",
+        description: "This site. Built with Astro and React, styled with Tailwind CSS.",
+        skills: ["Astro", "React", "Tailwind CSS"],
+        imageURL: ZandoDevImage,
+        imageAlt: "Zando.dev portfolio home page",
+        live: { label: "Live site", href: "https://zando.dev" },
+        repo: "https://github.com/zandonella/portfolio-site",
     },
 ];
 ---
 
-<div class="container mt-10">
-    <h1 class="text-center font-sans text-3xl font-bold">Projects</h1>
-    <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-        {
-            projects.map((project) => (
-                <ProjectCard
-                    title={project.title}
-                    description={project.description}
-                    skills={project.skills}
-                    imageURL={project.imageURL}
-                    live={project.live}
-                    repo={project.repo}
-                />
-            ))
-        }
+<section id="projects" class="container mt-10 scroll-mt-4" aria-labelledby="projects-heading">
+    <h2 id="projects-heading" class="text-center font-sans text-3xl font-bold">
+        Projects
+    </h2>
+
+    <h3 class="sr-only">Featured projects</h3>
+    <div class="mt-4 flex flex-col gap-6">
+        {featured.map((project) => <FeaturedProjectCard {...project} />)}
     </div>
-</div>
+
+    <h3 class="mt-10 font-sans text-xl font-bold text-gray-200">More projects</h3>
+    <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+        {more.map((project) => <ProjectCard {...project} />)}
+    </div>
+
+</section>

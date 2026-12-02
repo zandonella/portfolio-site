@@ -4,7 +4,7 @@ const { date, location, role, bullets } = Astro.props;
 
 <div class="flex flex-1 flex-col justify-start gap-1 leading-none">
   <p class="text-xs text-gray-400">{date}</p>
-  <h2 class="font-sans font-bold">{location}</h2>
+  <h3 class="font-sans font-bold">{location}</h3>
   <p class="text-sm text-gray-400">{role}</p>
   <ul class="ml-5 list-outside list-disc pr-12 text-sm leading-5 text-gray-300">
     {bullets.map((bullet) => <li>{bullet}</li>)}

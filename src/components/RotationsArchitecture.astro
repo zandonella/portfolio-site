@@ -1,0 +1,92 @@
+---
+// Architecture diagram for the Rotations.lol case study, built in HTML/CSS.
+// Main flow runs top to bottom; the monitoring service sits beside it
+// (below it on mobile) with a dashed outline to show it watches everything.
+const node =
+    "bg-foreground rounded-lg px-3 py-2 text-center outline-1 outline-gray-700";
+const nodeTitle = "block font-sans text-sm font-bold text-white";
+const nodeSub = "block text-xs text-gray-400";
+---
+
+<figure
+    class="bg-background mt-4 rounded-lg p-4 outline-1 outline-gray-700"
+    aria-labelledby="arch-caption"
+>
+    <div class="flex flex-col gap-4 md:flex-row">
+        <!-- Main data flow -->
+        <ol class="flex flex-1 flex-col items-center" aria-label="Data flow">
+            <li class={`${node} w-full max-w-xs`}>
+                <span class={nodeTitle}>Riot Client</span>
+                <span class={nodeSub}>Headless under Wine, in Docker</span>
+            </li>
+            <li aria-hidden="true" class="flex flex-col items-center py-1">
+                <span class="h-5 w-px bg-emerald-500"></span>
+                <span class="h-0 w-0 border-x-4 border-t-6 border-x-transparent border-t-emerald-500"></span>
+            </li>
+            <li class={`${node} w-full max-w-xs ring-1 ring-emerald-900`}>
+                <span class={nodeTitle}>Ingestion</span>
+                <span class={nodeSub}>Hourly, systemd timers · 17,000+ items</span>
+            </li>
+            <li aria-hidden="true" class="flex flex-col items-center py-1">
+                <span class="h-5 w-px bg-emerald-500"></span>
+                <span class="h-0 w-0 border-x-4 border-t-6 border-x-transparent border-t-emerald-500"></span>
+            </li>
+            <li class={`${node} w-full max-w-xs bg-emerald-900/30 outline-emerald-800`}>
+                <span class={nodeTitle}>PostgreSQL</span>
+                <span class={nodeSub}>Supabase · shared by all services</span>
+            </li>
+            <li aria-hidden="true" class="flex w-full flex-col items-center pt-1">
+                <span class="h-4 w-px bg-emerald-500"></span>
+                <!-- Branch to three consumers (hidden on narrow screens, where they stack) -->
+                <span class="hidden h-px w-2/3 bg-emerald-500 sm:block"></span>
+                <span class="hidden w-2/3 justify-between sm:flex">
+                    {
+                        [0, 1, 2].map(() => (
+                            <span class="flex flex-col items-center">
+                                <span class="h-4 w-px bg-emerald-500" />
+                                <span class="h-0 w-0 border-x-4 border-t-6 border-x-transparent border-t-emerald-500" />
+                            </span>
+                        ))
+                    }
+                </span>
+                <span class="flex flex-col items-center sm:hidden">
+                    <span class="h-0 w-0 border-x-4 border-t-6 border-x-transparent border-t-emerald-500"></span>
+                </span>
+            </li>
+            <li class="w-full">
+                <ul class="grid grid-cols-1 gap-2 sm:grid-cols-3" aria-label="Services reading from PostgreSQL">
+                    <li class={node}>
+                        <span class={nodeTitle}>Public REST API</span>
+                        <span class={nodeSub}>In-memory snapshots</span>
+                    </li>
+                    <li class={node}>
+                        <span class={nodeTitle}>Email worker</span>
+                        <span class={nodeSub}>AWS SES · after each good run</span>
+                    </li>
+                    <li class={node}>
+                        <span class={nodeTitle}>Web app</span>
+                        <span class={nodeSub}>React + TypeScript</span>
+                    </li>
+                </ul>
+            </li>
+        </ol>
+
+        <!-- Monitoring, on a separate host -->
+        <div
+            class="flex flex-col justify-center rounded-lg border border-dashed border-gray-500 px-3 py-3 text-center md:w-44"
+        >
+            <span class={nodeTitle}>Monitoring</span>
+            <span class={nodeSub}>Separate host</span>
+            <span class="mt-2 block text-xs text-gray-300">
+                Heartbeat, freshness, and uptime checks on every service.
+                Discord alerts on state changes.
+            </span>
+        </div>
+    </div>
+    <figcaption id="arch-caption" class="mt-4 text-center text-xs text-gray-400">
+        The Riot Client feeds the hourly ingestion pipeline, which writes to
+        PostgreSQL. The public API, email worker, and web app read from the
+        same database. A monitoring service on a separate host watches all of
+        them.
+    </figcaption>
+</figure>

@@ -1,0 +1,242 @@
+---
+import ProjectLayout from "../../layouts/ProjectLayout.astro";
+import StatGrid from "../../components/StatGrid.astro";
+import RotationsArchitecture from "../../components/RotationsArchitecture.astro";
+import LinkButton from "../../components/LinkButton.astro";
+import { ROTATIONS_OG_IMAGE } from "../../lib/rotations";
+
+const repos = [
+    { name: "rotations-lol", note: "React + TypeScript web app" },
+    { name: "rotations-ingestion", note: "Hourly ingestion pipeline" },
+    { name: "rotations-api", note: "Public REST API" },
+    { name: "rotations-email", note: "AWS SES email worker" },
+    { name: "rotations-monitoring", note: "Monitoring service" },
+];
+---
+
+<ProjectLayout
+    title="Rotations.lol Case Study | Michael Zandonella"
+    description="How I built and run Rotations.lol on my own: an hourly ingestion pipeline for 17,000+ League of Legends cosmetics, a public REST API, and sale alerts by email. 2,500+ users and 99.9% uptime."
+    path="/projects/rotations"
+    image={ROTATIONS_OG_IMAGE}
+    imageAlt="Rotations.lol preview card showing today's League of Legends shop"
+    heading="Rotations.lol"
+    role="Solo"
+    dates="January 2026 – Present"
+    lede="A production platform that tracks League of Legends cosmetic sales and emails players when items on their wishlist go on sale. I designed, built, and run it on my own."
+>
+    <div slot="header" class="mt-4 flex flex-wrap gap-2">
+        <LinkButton href="https://rotations.lol">Live site</LinkButton>
+        <LinkButton href="https://api.rotations.lol/docs">API docs</LinkButton>
+        <LinkButton href="https://github.com/zandonella/rotations-lol">Source</LinkButton>
+    </div>
+
+    <img
+        src={ROTATIONS_OG_IMAGE}
+        alt="Rotations.lol preview card showing today's League of Legends shop"
+        width="1200"
+        height="630"
+        decoding="async"
+        class="aspect-[1200/630] w-full rounded-lg object-cover outline-1 outline-gray-700"
+    />
+
+    <section aria-labelledby="overview">
+        <h2 id="overview">Overview</h2>
+        <p>
+            Rotations.lol is five services that share one PostgreSQL database: a
+            React + TypeScript web app, an hourly ingestion pipeline, a public
+            REST API, an AWS SES email worker, and a monitoring service. Together
+            they come to 20,000+ lines of code and 45 test files.
+        </p>
+        <StatGrid
+            stats={[
+                { value: "2,500+", label: "Registered users" },
+                { value: "190,000+", label: "Pageviews" },
+                { value: "151", label: "Countries" },
+                { value: "99.9%", label: "Uptime" },
+            ]}
+        />
+    </section>
+
+    <section aria-labelledby="problem">
+        <h2 id="problem">The problem</h2>
+        <p>
+            League of Legends cosmetics go on sale on a rotating basis, and the
+            prices live inside the Riot Client. A player waiting for a specific
+            item has to open the client and check by hand, and a sale can come
+            and go before they notice.
+        </p>
+        <p>
+            I wanted players to be able to wishlist the items they care about
+            and get an email when one goes on sale. That meant reading live
+            pricing for every cosmetic, every hour, and doing it reliably enough
+            that people would trust the alerts.
+        </p>
+    </section>
+
+    <section aria-labelledby="architecture">
+        <h2 id="architecture">Architecture</h2>
+        <p>
+            Five services, one PostgreSQL database, each service in its own
+            repository.
+        </p>
+        <RotationsArchitecture />
+    </section>
+
+    <section aria-labelledby="hard-problems">
+        <h2 id="hard-problems">Hard problems</h2>
+
+        <h3>Getting the data at all</h3>
+        <p>
+            The ingestion pipeline collects live pricing for 17,000+ cosmetics
+            every hour. To do that I reverse-engineered the Riot Client's
+            internal auth flow:
+        </p>
+        <ol
+            class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-2 text-xs"
+            aria-label="Riot Client auth flow"
+        >
+            {
+                [
+                    "Loopback API via lockfile",
+                    "RSO authorization",
+                    "Entitlements",
+                    "Login queue",
+                    "League session token",
+                    "Storefront and Shoppe reads",
+                ].map((step, i, all) => (
+                    <li class="flex items-center gap-2">
+                        <span class="bg-foreground rounded px-2 py-1 text-gray-300 outline-1 outline-gray-700">
+                            {step}
+                        </span>
+                        {i < all.length - 1 ? (
+                            <span aria-hidden="true" class="text-emerald-500">
+                                →
+                            </span>
+                        ) : null}
+                    </li>
+                ))
+            }
+        </ol>
+        <p>
+            The client runs headlessly under Wine in a Docker container on a
+            Linux server. systemd timers schedule each run, and traffic is
+            routed through Tailscale.
+        </p>
+
+        <h3>Never publishing bad data</h3>
+        <ul class="prose-list">
+            <li>
+                Each snapshot is validated across all shop inputs before an
+                atomic swap. A failed run never overwrites the last good data.
+            </li>
+            <li>Retries are bounded.</li>
+            <li>
+                An HTTP 429 sets a cooldown. A 401 or 403 pauses ingestion for
+                manual review instead of retrying.
+            </li>
+        </ul>
+
+        <h3>Moving off a Raspberry Pi and a Windows PC</h3>
+        <p>
+            The first version used a Flask scheduler on a Raspberry Pi to wake a
+            Windows PC with Wake-on-LAN and read the League client running on
+            it. I migrated ingestion to the headless Linux runtime described
+            above, with a documented switchover and rollback path.
+        </p>
+
+        <h3>Serving a public API without touching the database</h3>
+        <p>
+            The <a class="inline-link" href="https://api.rotations.lol/docs" target="_blank" rel="noopener noreferrer">public REST API</a>
+            is anonymous and documented with OpenAPI. It serves in-memory
+            snapshots, so requests make zero database reads.
+        </p>
+        <ul class="prose-list">
+            <li>Pagination and filters.</li>
+            <li>
+                Per-IP rate limiting at 60 requests per minute, returning 429
+                with <code>Retry-After</code>.
+            </li>
+            <li>ETags and 5-minute caching.</li>
+            <li>
+                On failure it keeps serving the last valid snapshot.
+                <code>/health</code> returns 503 when data is more than 90
+                minutes stale.
+            </li>
+            <li>
+                Fingerprint change detection skipped 97% of cache rebuilds.
+                Refresh p95 is under 1 second.
+            </li>
+        </ul>
+
+        <h3>Sending each alert exactly once</h3>
+        <p>
+            The email worker runs only after a successful ingestion. PostgreSQL
+            queue functions use a unique user-item-sale key, so nobody gets the
+            same alert twice. Alerts are batched per recipient, and batches take
+            exclusive locks. AWS SES handles delivery tracking, with bounces
+            handled through SNS. It has sent 5,700+ alerts.
+        </p>
+
+        <h3>Staying up</h3>
+        <p>
+            A monitor on a separate host runs heartbeat, freshness, and uptime
+            checks and posts Discord alerts when a service changes state,
+            including a notice when it recovers. The database is backed up daily
+            with <code>pg_dump</code>, with retention. Uptime is 99.9%.
+        </p>
+
+        <h3>Getting found</h3>
+        <p>
+            The web app is a React SPA, so I added prerendered HTML that crawlers
+            can read, Open Graph images, and a sitemap. The build fails if the
+            meta templates drift. Monthly traffic grew 50x in seven months, from
+            under 1,000 to 51,000+ pageviews, and the site ranks in the top 3 on
+            Google for "lol mythic shop rotation".
+        </p>
+    </section>
+
+    <section aria-labelledby="results">
+        <h2 id="results">Results</h2>
+        <StatGrid
+            stats={[
+                { value: "2,500+", label: "Registered users" },
+                { value: "22,000+", label: "Wishlist entries" },
+                { value: "5,700+", label: "Sale alerts sent" },
+                { value: "99.9%", label: "Uptime" },
+                { value: "190,000+", label: "Pageviews from 151 countries" },
+                { value: "50x", label: "Monthly traffic growth in 7 months" },
+                { value: "58,000+", label: "Search clicks in 12 months" },
+                { value: "Top 3", label: "Google for \"lol mythic shop rotation\"" },
+            ]}
+        />
+    </section>
+
+    <section aria-labelledby="links">
+        <h2 id="links">Links</h2>
+        <ul class="prose-list">
+            <li>
+                <a class="inline-link" href="https://rotations.lol" target="_blank" rel="noopener noreferrer">rotations.lol</a>
+            </li>
+            <li>
+                <a class="inline-link" href="https://api.rotations.lol" target="_blank" rel="noopener noreferrer">api.rotations.lol</a>
+                (<a class="inline-link" href="https://api.rotations.lol/docs" target="_blank" rel="noopener noreferrer">docs</a>)
+            </li>
+            {
+                repos.map((repo) => (
+                    <li>
+                        <a
+                            class="inline-link"
+                            href={`https://github.com/zandonella/${repo.name}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            github.com/zandonella/{repo.name}
+                        </a>{" "}
+                        <span class="text-gray-400">· {repo.note}</span>
+                    </li>
+                ))
+            }
+        </ul>
+    </section>
+</ProjectLayout>

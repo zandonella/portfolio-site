@@ -5,11 +5,13 @@
 <script>
     const logoContainer = document.getElementById("logo-container");
 
-    logoContainer.addEventListener("click", () => {
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth",
-        });
+    const toTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+    logoContainer.addEventListener("click", toTop);
+    logoContainer.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toTop();
+        }
     });
 </script>
 
@@ -21,6 +23,9 @@
     </p>
     <div
         id="logo-container"
+        role="button"
+        tabindex="0"
+        aria-label="Back to top"
         class="group relative order-1 mx-auto flex h-12 w-16 items-center justify-center text-xl md:order-2"
     >
         <svg
@@ -59,6 +64,7 @@
     <div class="order-2 flex justify-end gap-2 md:order-3">
         <a
             href="https://github.com/zandonella"
+            aria-label="GitHub"
             target="_blank"
             rel="noopener noreferrer"
             class="group rounded-xl p-1 transition-colors duration-200 focus-visible:outline focus-visible:outline-indigo-800"
@@ -80,6 +86,7 @@
         </a>
         <a
             href="https://www.linkedin.com/in/mzandonella/"
+            aria-label="LinkedIn"
             target="_blank"
             rel="noopener noreferrer"
             class="rounded-xl p-1 transition-colors duration-200 focus-visible:outline focus-visible:outline-indigo-800"
@@ -103,8 +110,9 @@
             >
         </a>
         <a
-            href="mailto:michael@zando.dev"
-            class="duration-200focus-visible:outline rounded-xl p-1 transition-colors focus:outline focus-visible:outline-indigo-800"
+            href="mailto:michaelazandonella@gmail.com"
+            aria-label="Email"
+            class="rounded-xl p-1 transition-colors duration-200 focus-visible:outline focus-visible:outline-indigo-800"
         >
             <svg
                 xmlns="http://www.w3.org/2000/svg"

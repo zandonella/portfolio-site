@@ -1,0 +1,93 @@
+---
+import ProjectLayout from "../../layouts/ProjectLayout.astro";
+import LinkButton from "../../components/LinkButton.astro";
+
+const stack = [
+    "TypeScript",
+    "React",
+    "Tailwind CSS",
+    "Node.js",
+    "Express",
+    "Socket.IO",
+    "SQLite",
+    "Drizzle ORM",
+    "Zod",
+    "Docker Compose",
+];
+
+const projectSite =
+    "https://osu-capstone-46x-group-24.github.io/OSU_Capstone_Asset_Checking_System/";
+const repo =
+    "https://github.com/osu-capstone-46x-group-24/OSU_Capstone_Asset_Checking_System";
+---
+
+<ProjectLayout
+    title="RFID Asset Tracking System | Michael Zandonella"
+    description="Senior capstone for Western University of Health Sciences' SMaRT Lab: an RFID/NFC equipment checkout system for 400+ students and staff. I led the five-person team and built the scanner middleware and deployment."
+    path="/projects/rfid-asset-tracking"
+    heading="RFID Asset Tracking System"
+    role="Team lead"
+    dates="September 2025 – June 2026"
+    lede="Senior capstone engagement for Western University of Health Sciences' SMaRT Lab. We replaced a trust-based equipment checkout with an RFID/NFC system that lets 400+ students and staff check medical training equipment in and out by tapping their ID cards. It was deployed for the lab."
+>
+    <div slot="header" class="mt-4 flex flex-wrap gap-2">
+        <LinkButton href={projectSite}>Project site</LinkButton>
+        <LinkButton href={repo}>Source</LinkButton>
+    </div>
+
+    <section aria-labelledby="role">
+        <h2 id="role">My role</h2>
+        <p>
+            I was team lead of a five-person team. I ran sprints, assigned work,
+            and led weekly meetings with the client over the nine-month
+            engagement.
+        </p>
+    </section>
+
+    <section aria-labelledby="built">
+        <h2 id="built">What I built</h2>
+        <ul class="prose-list">
+            <li>
+                The scanner middleware, with automatic reconnect, duplicate-scan
+                handling, and sub-second sync to a multi-user React frontend over
+                Socket.IO.
+            </li>
+            <li>
+                A mock scanner WebSocket server and control interface. It let
+                the team keep building through six months without hardware.
+            </li>
+            <li>Heartbeat status reporting for the scanners.</li>
+            <li>Scan routes and transaction logging.</li>
+            <li>
+                The Dockerized four-service deployment, with USB passthrough for
+                the scanner.
+            </li>
+            <li>GitHub Actions build and deploy workflows.</li>
+        </ul>
+    </section>
+
+    <section aria-labelledby="stack">
+        <h2 id="stack">Stack</h2>
+        <ul class="mt-4 flex flex-wrap gap-2" aria-label="Technologies">
+            {
+                stack.map((skill) => (
+                    <li class="bg-foreground rounded px-2 py-1 text-xs text-gray-400 outline-1 outline-gray-700">
+                        {skill}
+                    </li>
+                ))
+            }
+        </ul>
+    </section>
+
+    <section aria-labelledby="links">
+        <h2 id="links">Links</h2>
+        <ul class="prose-list">
+            <li>
+                <a class="inline-link" href={projectSite} target="_blank" rel="noopener noreferrer">Project site</a>
+            </li>
+            <li>
+                <a class="inline-link" href={repo} target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+            </li>
+        </ul>
+    </section>
+</ProjectLayout>

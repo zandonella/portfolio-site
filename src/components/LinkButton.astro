@@ -1,0 +1,54 @@
+---
+// Small link button used on project cards and detail pages.
+// variant "primary" = emerald (internal pages), "default" = white (external links).
+const { href, variant = "default" } = Astro.props;
+const external = href.startsWith("http");
+const base =
+    "flex place-items-center gap-1 rounded px-2 py-1 text-xs font-bold outline-1 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2";
+const styles =
+    variant === "primary"
+        ? "bg-emerald-500 text-black outline-emerald-700 hover:bg-emerald-400 focus-visible:outline-emerald-300 active:bg-emerald-400"
+        : "bg-white text-black outline-gray-700 hover:bg-gray-300 focus-visible:outline-indigo-400 active:bg-gray-300";
+---
+
+<a
+    href={href}
+    target={external ? "_blank" : undefined}
+    rel={external ? "noopener noreferrer" : undefined}
+    class={`${base} ${styles}`}
+>
+    <slot />
+    {
+        external ? (
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                class="h-3.5 w-3.5 stroke-black"
+            >
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                <polyline points="15 3 21 3 21 9" />
+                <line x1="10" y1="14" x2="21" y2="3" />
+            </svg>
+        ) : (
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                class="h-3.5 w-3.5 stroke-black"
+            >
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+            </svg>
+        )
+    }
+    {external ? <span class="sr-only">(opens in a new tab)</span> : null}
+</a>

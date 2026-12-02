@@ -1,0 +1,112 @@
+---
+// Shell for project detail pages: site layout, back link, header, footer.
+import Layout from "./Layout.astro";
+import Footer from "../components/Footer.astro";
+import RoleLabel from "../components/RoleLabel.astro";
+import "../styles/global.css";
+
+const { title, description, path, image, imageAlt, heading, role, dates, lede } =
+    Astro.props;
+---
+
+<Layout
+    title={title}
+    description={description}
+    path={path}
+    image={image}
+    imageAlt={imageAlt}
+>
+    <div class="container mx-auto mt-4 p-4 pb-0">
+        <nav aria-label="Breadcrumb">
+            <a
+                href="/#projects"
+                class="inline-flex items-center gap-1 text-sm text-gray-400 transition-colors duration-200 hover:text-emerald-400 focus-visible:text-emerald-400"
+            >
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    class="h-4 w-4"
+                >
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                All projects
+            </a>
+        </nav>
+
+        <header class="mt-6">
+            <div class="flex flex-wrap items-center gap-2">
+                <RoleLabel role={role} />
+                <p class="text-xs text-gray-400">{dates}</p>
+            </div>
+            <h1 class="mt-3 font-sans text-4xl font-bold tracking-tighter md:text-5xl">
+                {heading}
+            </h1>
+            <p class="mt-4 text-lg/7 text-gray-300">{lede}</p>
+            <slot name="header" />
+        </header>
+
+        <main class="case-study mt-8">
+            <slot />
+        </main>
+
+        <Footer />
+    </div>
+</Layout>
+
+<style is:global>
+    /* Prose styles for project detail pages (no typography plugin installed). */
+    .case-study > section {
+        margin-top: 2.5rem;
+    }
+    .case-study h2 {
+        font-family: "Noto Sans", sans-serif;
+        font-size: 1.5rem;
+        line-height: 2rem;
+        font-weight: 700;
+        scroll-margin-top: 1rem;
+    }
+    .case-study h3 {
+        font-family: "Noto Sans", sans-serif;
+        font-size: 1.125rem;
+        line-height: 1.75rem;
+        font-weight: 700;
+        margin-top: 1.5rem;
+        color: #f3f4f6;
+    }
+    .case-study section > p,
+    .case-study ul.prose-list > li {
+        color: #d1d5db;
+        line-height: 1.65;
+    }
+    .case-study section > p {
+        margin-top: 0.75rem;
+    }
+    .case-study ul.prose-list {
+        margin-top: 0.75rem;
+        margin-left: 1.25rem;
+        list-style: disc outside;
+    }
+    .case-study ul.prose-list > li + li {
+        margin-top: 0.375rem;
+    }
+    .case-study code {
+        font-size: 0.875em;
+        color: #6ee7b7;
+    }
+    .case-study a.inline-link {
+        color: #34d399;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+    .case-study a.inline-link:hover,
+    .case-study a.inline-link:focus-visible {
+        color: #6ee7b7;
+    }
+</style>

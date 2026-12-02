@@ -1,17 +1,36 @@
+---
+interface Props {
+    title?: string;
+    description?: string;
+    path?: string;
+    image?: string;
+    imageAlt?: string;
+}
+
+const site = "https://zando.dev";
+const {
+    title = "Michael Zandonella | Software Engineer | Zando.dev",
+    description = "Michael Zandonella is a software engineer in Jersey City, NJ. He built and runs Rotations.lol (2,500+ users) and led a five-person team on a nine-month client engagement. Seeking full-stack, backend, platform, or forward-deployed engineering roles in the NYC area or remote.",
+    path = "/",
+    image = "/zandowordmark.svg",
+    imageAlt = "Zando.dev wordmark",
+} = Astro.props;
+
+const canonical = new URL(path, site).href;
+const imageUrl = new URL(image, site).href;
+---
+
 <!doctype html>
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width" />
-        <link rel="canonical" href="https://zando.dev/" />
-        <meta
-            name="description"
-            content="Michael Zandonella is a new grad software engineer focused on full-stack, backend, and infrastructure systems using TypeScript, React, Node.js, PostgreSQL, AWS, and Docker. Seeking full-time software engineering roles in NYC Metro."
-        />
+        <link rel="canonical" href={canonical} />
+        <meta name="description" content={description} />
 
         <meta
             name="keywords"
-            content="Michael Zandonella, software engineer, new grad software engineer, full-stack software engineer, backend engineer, TypeScript, React, Node.js, PostgreSQL, AWS, Docker, NYC Metro, Oregon State University, portfolio, resume"
+            content="Michael Zandonella, software engineer, full-stack software engineer, backend engineer, platform engineer, forward-deployed engineer, TypeScript, React, Node.js, PostgreSQL, AWS, Docker, Jersey City, NYC, remote, Oregon State University, Rotations.lol, portfolio, resume"
         />
         <meta name="author" content="Michael Zandonella" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -39,23 +58,18 @@
         <meta name="theme-color" content="#030712" />
 
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://zando.dev/" />
-        <meta
-            property="og:title"
-            content="Michael Zandonella | New Grad Software Engineer"
-        />
-        <meta
-            property="og:description"
-            content="New grad software engineer focused on full-stack, backend, and infrastructure systems using TypeScript, React, Node.js, PostgreSQL, AWS, and Docker. Seeking full-time roles in NYC Metro."
-        />
-        <meta
-            property="og:image"
-            content="https://zando.dev/zandowordmark.svg"
-        />
+        <meta property="og:site_name" content="Zando.dev" />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={imageUrl} />
+        <meta property="og:image:alt" content={imageAlt} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={imageUrl} />
 
-        <title>
-            Michael Zandonella | New Grad Software Engineer | Zando.dev
-        </title>
+        <title>{title}</title>
         <script
             defer
             src="https://umami.rotations.lol/script.js"

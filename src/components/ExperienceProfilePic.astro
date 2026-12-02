@@ -1,15 +1,29 @@
 ---
-const { imagePath, imageAlt, link } = Astro.props;
+const { imagePath, initials, imageAlt, link } = Astro.props;
+const wrapperClass =
+  "absolute top-4 -left-16 rounded-full bg-white outline-1 outline-gray-700";
 ---
 
-<a
-  href={link}
-  target="_blank"
-  class="absolute top-4 -left-16 rounded-full bg-white outline-1 outline-gray-700"
->
-  <img
-    src={imagePath}
-    alt={imageAlt}
-    class="h-12 w-12 rounded-full object-cover p-0.5"
-  />
-</a>
+{
+  imagePath ? (
+    <a
+      href={link}
+      target="_blank"
+      rel="noopener noreferrer"
+      class={wrapperClass}
+    >
+      <img
+        src={imagePath}
+        alt={imageAlt}
+        class="h-12 w-12 rounded-full object-cover p-0.5"
+      />
+    </a>
+  ) : (
+    <span
+      class={`${wrapperClass} flex h-12 w-12 items-center justify-center font-sans text-sm font-bold text-gray-900`}
+      aria-hidden="true"
+    >
+      {initials}
+    </span>
+  )
+}

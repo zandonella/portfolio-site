@@ -4,54 +4,65 @@ import ExperienceContent from "./ExperienceContent.astro";
 import ExperiencePoint from "./ExperiencePoint.astro";
 ---
 
-<div class="container mt-4">
-  <div
-    id="switcher"
-    class="bg-foreground mb-2 grid w-full grid-cols-2 items-center justify-center rounded-lg p-1"
-  >
-    <ExperienceButton title="Work" active left />
-    <ExperienceButton title="Education" right />
-  </div>
-  <ExperienceContent id="Work" active>
-    <ExperiencePoint
-      imagePath="/OSUCrest.png"
-      link="https://oregonstate.edu/"
-      date="October 2025 - June 2026"
-      location="Software Engineering Tutor"
-      role="College of Engineering, Oregon State University"
-      bullets={[
-        "Improved technical problem-solving for 5-15 students per term across data structures, algorithms, and full-stack software engineering projects by pair-programming through implementations and explaining concepts",
-        "Expanded student understanding across Python, React, SQL, HTML, CSS, JavaScript, networking, security, debugging, and algorithmic problem solving by delivering targeted 1-on-1 technical instruction",
-      ]}
-    />
+<section class="container mt-4" aria-labelledby="experience-heading">
+    <h2 id="experience-heading" class="sr-only">Experience and education</h2>
+    <div
+        id="switcher"
+        class="bg-foreground mb-2 grid w-full grid-cols-2 items-center justify-center rounded-lg p-1"
+    >
+        <ExperienceButton title="Work" active left />
+        <ExperienceButton title="Education" right />
+    </div>
+    <ExperienceContent id="Work" active>
+        <ExperiencePoint
+            imagePath="/allied.png"
+            link="https://www.alliedbeverage.com/"
+            date="July 2026 – Present"
+            location="Administrative Assistant"
+            role="Allied Beverage Group · Elizabeth, NJ"
+            bullets={[
+                "Automated recurring purchasing workflows with a Python pipeline that consolidated supplier reporting data into standardized ERP uploads, and served as a technical point of contact during an enterprise finance software rollout.",
+            ]}
+        />
 
-    <ExperiencePoint
-      imagePath="/beaverstore.jpg"
-      link="https://osubeaverstore.com/"
-      date="June 2024 - July 2025"
-      location="E-Commerce Web Assistant"
-      role="OSU Beaver Store"
-      bullets={[
-        "Reduced back-stock item retrieval time by 55% by building a Python automation workflow that transformed catalog records and product images into printable inventory labels",
-        "Improved e-commerce data quality across thousands of product listings and 500+ digital assets by auditing catalog records, resolving content inconsistencies, and identifying items for photography or online reactivation",
-      ]}
-    />
-  </ExperienceContent>
+        <ExperiencePoint
+            imagePath="/OSUCrest.png"
+            link="https://oregonstate.edu/"
+            date="October 2025 – June 2026"
+            location="Software Engineering Tutor"
+            role="College of Engineering, Oregon State University"
+            bullets={[
+                "Coached 5–15 students per term through data structures, algorithms, and full-stack projects.",
+            ]}
+        />
 
-  <ExperienceContent id="Education">
-    <ExperiencePoint
-      imagePath="/OSUCrest.png"
-      link="https://oregonstate.edu/"
-      date="September 2023 - June 2026"
-      location="Bachelor of Science in Computer Science"
-      role="Oregon State University"
-      bullets={[
-        "3.96 GPA",
-        "Relevant coursework: Software Engineering, Web Development, Data Structures, Algorithms, Operating Systems, Computer Networks, Web Security, Information Retrieval, System Administration, Usability Engineering, and Computer Architecture",
-        "Graduated June 2026",
-      ]}
-    />
-  </ExperienceContent>
+        <ExperiencePoint
+            imagePath="/beaverstore.jpg"
+            link="https://osubeaverstore.com/"
+            date="June 2024 – July 2025"
+            location="E-Commerce Web Assistant"
+            role="OSU Beaver Store"
+            bullets={[
+                "Built a Python label tool that turned catalog records and product images into printable inventory labels, cutting back-stock retrieval time by 55%.",
+                "Audited thousands of product listings and 500+ digital assets.",
+            ]}
+        />
+    </ExperienceContent>
+
+    <ExperienceContent id="Education">
+        <ExperiencePoint
+            imagePath="/OSUCrest.png"
+            link="https://oregonstate.edu/"
+            date="October 2023 – June 2026"
+            location="B.S. Computer Science"
+            role="Oregon State University"
+            bullets={[
+                "Completed in under three years",
+                "3.96 GPA, Honor Roll every term",
+                "Relevant coursework: Software Engineering, Web Development, Data Structures, Algorithms, Operating Systems, Computer Networks, Web Security, Information Retrieval, System Administration, Usability Engineering, and Computer Architecture",
+            ]}
+        />
+    </ExperienceContent>
 
   <script>
     const workButton = document.getElementById("workButton");
@@ -77,8 +88,8 @@ import ExperiencePoint from "./ExperiencePoint.astro";
       educationButton?.toggleAttribute("data-active");
       workButton?.toggleAttribute("data-active");
 
-      workContent.toggleAttribute("data-active");
-      educationContent.toggleAttribute("data-active");
-    });
-  </script>
-</div>
+            workContent.toggleAttribute("data-active");
+            educationContent.toggleAttribute("data-active");
+        });
+    </script>
+</section>
