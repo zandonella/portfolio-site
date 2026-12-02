@@ -12,8 +12,8 @@ const {
     title = "Michael Zandonella | Software Engineer | Zando.dev",
     description = "Michael Zandonella is a software engineer in Jersey City, NJ. He built and runs Rotations.lol (2,500+ users) and led a five-person team on a nine-month client engagement. Seeking full-stack, backend, platform, or forward-deployed engineering roles in the NYC area or remote.",
     path = "/",
-    image = "/zandowordmark.svg",
-    imageAlt = "Zando.dev wordmark",
+    image = "/og-image.png",
+    imageAlt = "Michael Zandonella, Software Engineer. Built and runs Rotations.lol: 2,500+ users, 99.9% uptime.",
 } = Astro.props;
 
 const canonical = new URL(path, site).href;
@@ -64,6 +64,8 @@ const imageUrl = new URL(image, site).href;
         <meta property="og:description" content={description} />
         <meta property="og:image" content={imageUrl} />
         <meta property="og:image:alt" content={imageAlt} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />

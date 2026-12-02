@@ -1,0 +1,97 @@
+---
+// Grouped so a recruiter can scan by category. `mono` marks logos whose
+// brand color is black and would disappear on the dark background.
+type Skill = { name: string; icon?: string; mono?: boolean };
+
+const groups: { label: string; items: Skill[] }[] = [
+    {
+        label: "Languages",
+        items: [
+            { name: "TypeScript", icon: "devicon-typescript-plain" },
+            { name: "JavaScript", icon: "devicon-javascript-plain" },
+            { name: "Python", icon: "devicon-python-plain" },
+            { name: "SQL", icon: "devicon-azuresqldatabase-plain" },
+            { name: "C++", icon: "devicon-cplusplus-plain" },
+        ],
+    },
+    {
+        label: "Frontend",
+        items: [
+            { name: "React", icon: "devicon-react-original" },
+            { name: "Astro", icon: "devicon-astro-plain", mono: true },
+            { name: "Tailwind CSS", icon: "devicon-tailwindcss-plain" },
+            { name: "HTML", icon: "devicon-html5-plain" },
+            { name: "CSS", icon: "devicon-css3-plain" },
+        ],
+    },
+    {
+        label: "Backend",
+        items: [
+            { name: "Node.js", icon: "devicon-nodejs-plain" },
+            { name: "Express", icon: "devicon-express-original", mono: true },
+            { name: "Flask", icon: "devicon-flask-original", mono: true },
+            { name: "Socket.IO", icon: "devicon-socketio-original", mono: true },
+            { name: "REST APIs" },
+            { name: "OAuth 2.0" },
+        ],
+    },
+    {
+        label: "Data",
+        items: [
+            { name: "PostgreSQL", icon: "devicon-postgresql-plain" },
+            { name: "Supabase", icon: "devicon-supabase-plain" },
+            { name: "SQLite", icon: "devicon-sqlite-plain" },
+            { name: "MongoDB", icon: "devicon-mongodb-plain" },
+            { name: "Elasticsearch", icon: "devicon-elasticsearch-plain" },
+        ],
+    },
+    {
+        label: "Cloud & DevOps",
+        items: [
+            { name: "AWS", icon: "devicon-amazonwebservices-plain-wordmark", mono: true },
+            { name: "Docker", icon: "devicon-docker-plain" },
+            { name: "Kubernetes", icon: "devicon-kubernetes-plain" },
+            { name: "Terraform", icon: "devicon-terraform-plain" },
+            { name: "Linux", icon: "devicon-linux-plain", mono: true },
+            { name: "Git", icon: "devicon-git-plain" },
+        ],
+    },
+];
+---
+
+<section
+    class="container bg-foreground my-4 rounded-lg p-4 outline-1 outline-gray-700"
+    aria-labelledby="skills-heading"
+>
+    <h2 id="skills-heading" class="mb-3 text-center font-sans text-lg font-bold">Skills</h2>
+    <dl class="grid gap-x-4 gap-y-2.5 sm:grid-cols-[auto_1fr]">
+        {
+            groups.map((group) => (
+                <>
+                    <dt class="text-sm font-semibold text-emerald-500 sm:pt-1.5">
+                        {group.label}
+                    </dt>
+                    <dd class="mb-2 sm:mb-0">
+                        <ul class="flex flex-wrap gap-1.5">
+                            {group.items.map((skill) => (
+                                <li class="flex items-center gap-1 rounded-md px-1.5 py-1 text-sm text-gray-200 outline-1 outline-gray-700">
+                                    {skill.icon && (
+                                        <i
+                                            aria-hidden="true"
+                                            class:list={[
+                                                skill.icon,
+                                                "text-base",
+                                                skill.mono ? "text-gray-300" : "colored",
+                                            ]}
+                                        />
+                                    )}
+                                    {skill.name}
+                                </li>
+                            ))}
+                        </ul>
+                    </dd>
+                </>
+            ))
+        }
+    </dl>
+</section>

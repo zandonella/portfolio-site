@@ -9,6 +9,12 @@ import DiceSlayerImage from "../assets/arduino.jpg";
 import ZandoDevImage from "../assets/zando.dev.png";
 import { ROTATIONS_OG_IMAGE } from "../lib/rotations";
 
+interface Props {
+    // "featured" renders the large case-study cards, "more" the smaller grid.
+    tier: "featured" | "more";
+}
+const { tier } = Astro.props;
+
 // Tier 1: large cards, each with its own page.
 const featured = [
     {
@@ -133,19 +139,24 @@ const more = [
 ];
 ---
 
-<section id="projects" class="container mt-10 scroll-mt-4" aria-labelledby="projects-heading">
-    <h2 id="projects-heading" class="text-center font-sans text-3xl font-bold">
-        Projects
-    </h2>
-
-    <h3 class="sr-only">Featured projects</h3>
-    <div class="mt-4 flex flex-col gap-6">
-        {featured.map((project) => <FeaturedProjectCard {...project} />)}
-    </div>
-
-    <h3 class="mt-10 font-sans text-xl font-bold text-gray-200">More projects</h3>
-    <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-        {more.map((project) => <ProjectCard {...project} />)}
-    </div>
-
-</section>
+{
+    tier === "featured" ? (
+        <section id="projects" class="container mt-10 scroll-mt-4" aria-labelledby="projects-heading">
+            <h2 id="projects-heading" class="text-center font-sans text-3xl font-bold">
+                Projects
+            </h2>
+            <div class="mt-4 flex flex-col gap-6">
+                {featured.map((project) => <FeaturedProjectCard {...project} />)}
+            </div>
+        </section>
+    ) : (
+        <section id="more-projects" class="container mt-10 scroll-mt-4" aria-labelledby="more-projects-heading">
+            <h2 id="more-projects-heading" class="font-sans text-xl font-bold text-gray-200">
+                More projects
+            </h2>
+            <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+                {more.map((project) => <ProjectCard {...project} />)}
+            </div>
+        </section>
+    )
+}
