@@ -64,29 +64,29 @@ import ExperiencePoint from "./ExperiencePoint.astro";
         />
     </ExperienceContent>
 
-  <script>
-    const workButton = document.getElementById("workButton");
-    const educationButton = document.getElementById("educationButton");
-    const workContent = document.getElementById("Work");
-    const educationContent = document.getElementById("Education");
+    <script>
+        const workButton = document.getElementById("workButton");
+        const educationButton = document.getElementById("educationButton");
+        const workContent = document.getElementById("Work");
+        const educationContent = document.getElementById("Education");
 
-    workButton.addEventListener("click", () => {
-      if (workButton?.hasAttribute("data-active")) {
-        return;
-      }
-      workButton?.toggleAttribute("data-active");
-      educationButton?.toggleAttribute("data-active");
+        workButton.addEventListener("click", () => {
+            if (workButton?.hasAttribute("data-active")) {
+                return;
+            }
+            workButton?.toggleAttribute("data-active");
+            educationButton?.toggleAttribute("data-active");
 
-      workContent.toggleAttribute("data-active");
-      educationContent.toggleAttribute("data-active");
-    });
+            workContent.toggleAttribute("data-active");
+            educationContent.toggleAttribute("data-active");
+        });
 
-    educationButton.addEventListener("click", () => {
-      if (educationButton?.hasAttribute("data-active")) {
-        return;
-      }
-      educationButton?.toggleAttribute("data-active");
-      workButton?.toggleAttribute("data-active");
+        educationButton.addEventListener("click", () => {
+            if (educationButton?.hasAttribute("data-active")) {
+                return;
+            }
+            educationButton?.toggleAttribute("data-active");
+            workButton?.toggleAttribute("data-active");
 
             workContent.toggleAttribute("data-active");
             educationContent.toggleAttribute("data-active");
